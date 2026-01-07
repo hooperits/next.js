@@ -35,6 +35,7 @@ import { CloseController } from './web-on-close'
 import { getEdgePreviewProps } from './get-edge-preview-props'
 import { getBuiltinRequestContext } from '../after/builtin-request-context'
 import { getImplicitTags } from '../lib/implicit-tags'
+import { setRequestMeta, type RequestMeta } from '../request-meta'
 
 export class NextRequestHint extends NextRequest {
   sourcePage: string
@@ -71,6 +72,7 @@ export type AdapterOptions = {
   handler: (req: NextRequestHint, event: NextFetchEvent) => Promise<Response>
   page: string
   request: RequestData
+  requestMeta?: RequestMeta
   IncrementalCache?: typeof import('../lib/incremental-cache').IncrementalCache
   incrementalCacheHandler?: typeof import('../lib/incremental-cache').CacheHandler
   bypassNextUrl?: boolean
@@ -186,6 +188,10 @@ export async function adapter(
       signal: params.request.signal,
     },
   })
+
+  if (params.requestMeta) {
+    setRequestMeta(request, params.requestMeta)
+  }
 
   /**
    * This allows to identify the request as a data request. The user doesn't
