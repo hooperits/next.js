@@ -113,7 +113,7 @@ export async function handler(
           ? (request.body ?? undefined)
           : undefined,
       waitUntil: ctx.waitUntil,
-      signal: ctx.signal || new AbortSignal(),
+      signal: ctx.signal || new AbortController().signal,
     },
   })
 
