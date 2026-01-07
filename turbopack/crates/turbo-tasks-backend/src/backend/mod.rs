@@ -2358,7 +2358,7 @@ impl<B: BackingStorage> TurboTasksBackendInner<B> {
             old_content = task.insert(CachedDataItem::Output { value });
         }
 
-        // If the task has not invalidator and has no mutable dependencies, it does not have a way
+        // If the task has no invalidator and has no mutable dependencies, it does not have a way
         // to be invalidated and we can mark it as immutable.
         if is_now_immutable {
             let _ = task.add(CachedDataItem::Immutable { value: () });
