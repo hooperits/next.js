@@ -11,8 +11,8 @@ use parking_lot::{Mutex, MutexGuard};
 use tracing::trace_span;
 
 use crate::{
-    Invalidator, OperationValue, SerializationInvalidator, get_invalidator, mark_session_dependent,
-    mark_stateful, trace::TraceRawVcs,
+    Invalidator, OperationValue, SerializationInvalidator, get_invalidator,
+    get_serialization_invalidator, mark_session_dependent, trace::TraceRawVcs,
 };
 
 #[derive(Encode, Decode)]
@@ -201,7 +201,7 @@ impl<T> State<T> {
         T: OperationValue,
     {
         Self {
-            serialization_invalidator: mark_stateful(),
+            serialization_invalidator: get_serialization_invalidator(),
             inner: Mutex::new(StateInner::new(value)),
         }
     }
@@ -312,7 +312,6 @@ impl<T> Eq for TransientState<T> {}
 
 impl<T> TransientState<T> {
     pub fn new() -> Self {
-        mark_stateful();
         Self {
             inner: Mutex::new(StateInner::new(None)),
         }
